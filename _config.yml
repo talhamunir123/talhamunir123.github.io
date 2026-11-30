@@ -1,7 +1,31 @@
-theme: jekyll-theme-minimal
-title: Developing a Safe IoT Framework for Ambient Anomaly Detection in Aging-in-Place Environments Using Ambient Sensor Fusion
-description: |
-  Group Members: 
-  Carl Cipriano
-  Marc Delfin
-  Kith Ricarte
+# Site identity
+title: "Thesis Portfolio"
+description: "System architecture, hardware-software integration, benchmarks, and documentation."
+baseurl: "" # Set to "/repo-name" if hosted at username.github.io/repo-name; leave "" for a user site
+url: "https://carlcipriano.github.io"
+
+# Theme and plugins (GitHub Pages supported)
+remote_theme: pages-themes/cayman@v0.2.0
+plugins:
+  - jekyll-remote-theme
+  - jekyll-seo-tag
+
+# Optional author and project metadata
+author:
+  name: "Your Name"
+  email: "you@example.com"
+  github: "yourusername"
+
+thesis:
+  title: "Developing a Safe IoT Framework for Ambient Anomaly Detection in Aging-in-Place Environments Using Ambient Sensor Fusion"
+  status: "In Development"
+  stack: ["Embedded Systems", "Python", "Documentation"]
+
+# Build settings
+markdown: kramdown
+permalink: pretty
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
