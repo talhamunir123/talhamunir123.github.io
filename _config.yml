@@ -15,7 +15,7 @@ timezone: Asia/Manila
 
 # Project site: url = https://USERNAME.github.io, baseurl = /REPO-NAME
 # User site (USERNAME.github.io repo): leave baseurl empty
-url: "https://USERNAME.github.io"
+url: "https://carlcipriano.github.io"
 baseurl: ""
 
 # ---------- Thesis metadata (custom variables) ----------
