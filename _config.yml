@@ -1,3 +1,70 @@
-theme: jekyll-theme-minimal
-title: Developing a Safe IoT Framework for Ambient Anomaly Detection in Aging-in-Place Environments Using Ambient Sensor Fusion
-description: Bookmark this to keep an eye on my project updates!
+# ---------- Site settings ----------
+title: Your Site Title
+description: A short description of your site (used in SEO tags and the feed).
+author: Your Name
+email: you@example.com
+lang: en
+
+# For a project site: url = https://USERNAME.github.io, baseurl = /REPO-NAME
+# For a user/org site (USERNAME.github.io repo): leave baseurl empty
+url: "https://USERNAME.github.io"
+baseurl: ""
+
+# ---------- Theme ----------
+# Built-in GitHub Pages themes: minima, jekyll-theme-cayman, jekyll-theme-minimal,
+# jekyll-theme-slate, jekyll-theme-primer, etc.
+theme: minima
+# Or use any GitHub-hosted theme instead (comment out `theme` above):
+# remote_theme: owner/theme-repo
+
+# ---------- Social / links ----------
+github_username: USERNAME
+twitter_username: your_handle
+# minima: show these links in the footer
+# (also supports linkedin_username, etc.)
+
+# ---------- Build settings ----------
+markdown: kramdown
+highlighter: rouge
+permalink: /:year/:month/:day/:title/
+paginate: 5
+paginate_path: "/page:num/"
+timezone: Asia/Manila
+
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+# ---------- Plugins (only those supported by GitHub Pages) ----------
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-paginate
+
+# ---------- Collections (optional) ----------
+# collections:
+#   projects:
+#     output: true
+#     permalink: /projects/:name/
+
+# ---------- Front matter defaults ----------
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: post
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+# ---------- Exclude from build ----------
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - LICENSE
+  - node_modules/
+  - vendor/
