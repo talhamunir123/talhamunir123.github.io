@@ -2,7 +2,7 @@
 title: "Thesis Portfolio"
 description: "System architecture, hardware-software integration, benchmarks, and documentation."
 baseurl: "" # Set to "/repo-name" if hosted at username.github.io/repo-name; leave "" for a user site
-url: "https://carlcipriano.github.io"
+url: "https://yourusername.github.io"
 
 # Theme and plugins (GitHub Pages supported)
 remote_theme: pages-themes/cayman@v0.2.0
@@ -10,16 +10,75 @@ plugins:
   - jekyll-remote-theme
   - jekyll-seo-tag
 
-# Optional author and project metadata
+# Top navigation links (accessible via site.nav in layouts/includes)
+nav:
+  - title: "Overview"
+    url: "/"
+  - title: "Architecture"
+    url: "/architecture/"
+  - title: "Hardware & BOM"
+    url: "/hardware/"
+  - title: "Firmware & Software"
+    url: "/software/"
+  - title: "Benchmarks"
+    url: "/benchmarks/"
+  - title: "Repository"
+    url: "https://github.com/yourusername/your-thesis-repo"
+
+# Author metadata
 author:
   name: "Your Name"
   email: "you@example.com"
   github: "yourusername"
+  institution: "University / Department"
 
+# Thesis metadata and component lists (accessible via site.thesis.*)
 thesis:
-  title: "Developing a Safe IoT Framework for Ambient Anomaly Detection in Aging-in-Place Environments Using Ambient Sensor Fusion"
+  title: "Project Title"
+  subtitle: "Offline-First Multi-Sensor Embedded & Edge Architecture"
   status: "In Development"
-  stack: ["Embedded Systems", "Python", "Documentation"]
+  academic_year: "2026"
+  adviser: "Adviser Name"
+  abstract: >
+    A concise summary of the problem statement, offline-first system design,
+    sensing and processing methodology, and key validation outcomes.
+  keywords:
+    - "Embedded Systems"
+    - "Edge Computing"
+    - "Offline-First Architecture"
+    - "Sensor Fusion"
+
+  components:
+    hardware:
+      - name: "Primary Gateway / Compute Node"
+        part: "ESP32-S3-DevKitC-1"
+        role: "Local aggregation, edge logic, storage, and user feedback"
+      - name: "Remote Sensing Node"
+        part: "ESP32-WROOM-32"
+        role: "Distributed sensor polling and wireless telemetry"
+      - name: "Environmental & Presence Sensors"
+        part: "mmWave Radar, PIR, Reed Switch, BME280, CT Sensor"
+        role: "Multi-modal occupancy, environmental, and power monitoring"
+      - name: "Local Storage, RTC & Peripherals"
+        part: "DS3231 RTC, microSD, OLED Display, Audio/Visual Indicators"
+        role: "Offline timestamping, persistent logging, and local status output"
+      - name: "Power Subsystem"
+        part: "12V Battery Pack + Buck Converter"
+        role: "Uninterruptible DC regulation and mains-loss resilience"
+
+    software:
+      - name: "Embedded Firmware"
+        stack: "C++ / Arduino Framework"
+        role: "Deterministic sensor acquisition, local state machine, and fail-safe logging"
+      - name: "Edge / Companion Pipeline"
+        stack: "Python (OpenCV, MediaPipe, scikit-learn, TensorFlow)"
+        role: "Local inference, data analysis, and model evaluation"
+      - name: "Local Data & Storage Format"
+        stack: "CSV / JSON / Binary Logs on microSD"
+        role: "Zero-cloud, human- and machine-readable telemetry persistence"
+      - name: "Portfolio & Documentation"
+        stack: "Jekyll, Markdown, GitHub Pages"
+        role: "Static technical documentation, schematics, and benchmark reporting"
 
 # Build settings
 markdown: kramdown
