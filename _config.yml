@@ -1,64 +1,168 @@
+# ============================================================
+# Thesis Portfolio - Jekyll config for GitHub Pages
+# ============================================================
+
 # ---------- Site settings ----------
-title: Your Site Title
-description: A short description of your site (used in SEO tags and the feed).
+title: "Your Thesis Title"
+tagline: "A short one-line summary of your research"
+description: >-
+  Portfolio for my thesis on [topic], including chapters, research outputs,
+  data, and presentations.
 author: Your Name
 email: you@example.com
 lang: en
+timezone: Asia/Manila
 
-# For a project site: url = https://USERNAME.github.io, baseurl = /REPO-NAME
-# For a user/org site (USERNAME.github.io repo): leave baseurl empty
+# Project site: url = https://USERNAME.github.io, baseurl = /REPO-NAME
+# User site (USERNAME.github.io repo): leave baseurl empty
 url: "https://USERNAME.github.io"
 baseurl: ""
 
+# ---------- Thesis metadata (custom variables) ----------
+# Use in templates as {{ site.thesis.title }}, {{ site.thesis.advisor }}, etc.
+thesis:
+  title: "Full Official Thesis Title"
+  degree: "Bachelor of Science in [Program]"   # or MS / PhD
+  institution: "Your University"
+  department: "Your Department"
+  year: 2026
+  status: "In progress"                        # In progress | Submitted | Defended | Published
+  keywords:
+    - keyword one
+    - keyword two
+    - keyword three
+  abstract: >-
+    Write a short abstract here (150-250 words). It can be displayed on your
+    home page or in an "About the Research" section.
+  advisor:
+    name: "Dr. Advisor Name"
+    url: "https://university.edu/advisor"
+  committee:
+    - name: "Dr. Member One"
+    - name: "Dr. Member Two"
+  pdf: "/assets/files/thesis.pdf"              # full thesis PDF
+  repository: "https://github.com/USERNAME/REPO-NAME"
+  doi: ""                                      # fill in once available
+
+# ---------- Author profile ----------
+profile:
+  name: "Your Name"
+  bio: "Student researcher in [field]. Interested in [topics]."
+  location: "Calabarzon, Philippines"
+  avatar: "/assets/images/avatar.jpg"
+  links:
+    github: "USERNAME"
+    linkedin: "your-linkedin"
+    orcid: "0000-0000-0000-0000"
+    google_scholar: ""
+    researchgate: ""
+
 # ---------- Theme ----------
-# Built-in GitHub Pages themes: minima, jekyll-theme-cayman, jekyll-theme-minimal,
-# jekyll-theme-slate, jekyll-theme-primer, etc.
+# Built-in GitHub Pages themes: minima, jekyll-theme-cayman,
+# jekyll-theme-minimal, jekyll-theme-primer, jekyll-theme-architect, etc.
 theme: minima
-# Or use any GitHub-hosted theme instead (comment out `theme` above):
+# Or use a GitHub-hosted theme instead (comment out `theme` above):
 # remote_theme: owner/theme-repo
 
-# ---------- Social / links ----------
-github_username: USERNAME
-twitter_username: your_handle
-# minima: show these links in the footer
-# (also supports linkedin_username, etc.)
+# ---------- Navigation ----------
+# Reference in your layout: {% for item in site.navigation %}
+navigation:
+  - title: Home
+    url: /
+  - title: Abstract
+    url: /abstract/
+  - title: Chapters
+    url: /chapters/
+  - title: Research Log
+    url: /log/
+  - title: Outputs
+    url: /outputs/
+  - title: Presentations
+    url: /presentations/
+  - title: Bibliography
+    url: /bibliography/
+  - title: About
+    url: /about/
 
-# ---------- Build settings ----------
-markdown: kramdown
-highlighter: rouge
-permalink: /:year/:month/:day/:title/
-paginate: 5
-paginate_path: "/page:num/"
-timezone: Asia/Manila
-
-kramdown:
-  input: GFM
-  syntax_highlighter: rouge
-
-# ---------- Plugins (only those supported by GitHub Pages) ----------
-plugins:
-  - jekyll-feed
-  - jekyll-seo-tag
-  - jekyll-sitemap
-  - jekyll-paginate
-
-# ---------- Collections (optional) ----------
-# collections:
-#   projects:
-#     output: true
-#     permalink: /projects/:name/
+# ---------- Collections ----------
+# Create folders _chapters/, _outputs/, _presentations/, and so on, then add
+# a markdown file for each item.
+collections:
+  chapters:
+    output: true
+    permalink: /chapters/:name/
+  outputs:             # papers, posters, datasets, code releases
+    output: true
+    permalink: /outputs/:name/
+  presentations:       # proposal defense, final defense, conferences
+    output: true
+    permalink: /presentations/:name/
+  log:                 # weekly progress / research journal
+    output: true
+    permalink: /log/:year-:month-:day-:title/
 
 # ---------- Front matter defaults ----------
 defaults:
   - scope:
       path: ""
-      type: "posts"
+      type: "chapters"
+    values:
+      layout: chapter
+      toc: true
+      math: true
+  - scope:
+      path: ""
+      type: "outputs"
+    values:
+      layout: default
+  - scope:
+      path: ""
+      type: "presentations"
+    values:
+      layout: default
+  - scope:
+      path: ""
+      type: "log"
     values:
       layout: post
   - scope:
       path: ""
     values:
       layout: default
+
+# ---------- Build settings ----------
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  math_engine: mathjax          # enables $$ ... $$ equations (load MathJax in your layout)
+  toc_levels: 1..3
+
+# ---------- Features (read these in your layouts) ----------
+mathjax: true                   # include the MathJax script when true
+toc: true                       # show a table of contents on chapter pages
+
+# ---------- Citations / bibliography ----------
+# GitHub Pages doesn't support jekyll-scholar. Keep references in
+# _data/references.yml (or .bib parsed client-side with citation.js).
+bibliography_file: "_data/references.yml"
+
+# ---------- SEO / analytics ----------
+# google_analytics: UA-XXXXXXXX-X
+# social:
+#   name: Your Name
+#   links:
+#     - https://github.com/USERNAME
+
+# ---------- Plugins (GitHub Pages-supported only) ----------
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-relative-links
+  - jekyll-optional-front-matter
+  - jekyll-titles-from-headings
 
 # ---------- Exclude from build ----------
 exclude:
@@ -68,3 +172,12 @@ exclude:
   - LICENSE
   - node_modules/
   - vendor/
+  - drafts/
+  - raw-data/
+  - "*.tex"
+  - "*.aux"
+  - "*.log"
+
+# Files to always include even though they start with an underscore or dot
+include:
+  - _pages
